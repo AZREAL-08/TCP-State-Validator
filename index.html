@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCP State Validator (DFA Project)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0056b3;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .state-display {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: center;
+            background-color: #e0f7fa;
+            border: 3px solid #00bcd4;
+        }
+        .state-display h2 {
+            margin: 0;
+            color: #0056b3;
+            font-size: 2.5em;
+        }
+        .event-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .event-buttons button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            flex-grow: 1;
+            min-width: 150px;
+        }
+        .event-buttons button:hover {
+            background-color: #45a049;
+        }
+        .message-box {
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .violation {
+            background-color: #f44336;
+            color: white;
+            border-color: #d32f2f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TCP State Machine Validator (DFA)</h1>
+        <p>Connection ID: <strong>{{ conn_id }}</strong></p>
+
+        <div class="state-display">
+            <p>CURRENT TCP STATE:</p>
+            <h2>{{ current_state }}</h2>
+        </div>
+
+        <div class="message-box {% if 'VIOLATION' in message %}violation{% endif %}">
+            <strong>STATUS:</strong> {{ message }}
+        </div>
+
+        <h2>Trigger Next Event :</h2>
+        <div class="event-buttons">
+            {% for event in all_events %}
+            <form action="{{ url_for('process_event', event_name=event) }}" method="post" style="display: inline-block;">
+                <button type="submit">{{ event }}</button>
+            </form>
+            {% endfor %}
+        </div>
+        
+        <hr style="margin-top: 30px;">
+        <p style="font-size: 0.8em;">Note: The core logic is implemented as a Deterministic Finite Automaton (DFA) based on RFC 793 rules.</p>
+    </div>
+</body>
+</html>
